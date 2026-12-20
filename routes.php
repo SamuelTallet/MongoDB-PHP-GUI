@@ -61,6 +61,26 @@ $router->post(
 );
 
 $router->get(
+    Routes::getPrefix() . '/backupDatabase',
+    BackupController::class . '@manage'
+);
+
+$router->post(
+    Routes::getPrefix() . '/exportDatabase',
+    BackupController::class . '@export'
+);
+
+$router->post(
+    Routes::getPrefix() . '/analyzeBackup',
+    BackupController::class . '@analyze'
+);
+
+$router->post(
+    Routes::getPrefix() . '/importBackup',
+    BackupController::class . '@import'
+);
+
+$router->get(
     Routes::getPrefix() . '/visualizeDatabase',
     DatabasesController::class . '@visualize'
 );

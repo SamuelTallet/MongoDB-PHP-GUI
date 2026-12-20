@@ -67,35 +67,45 @@ class MongoDBHelper {
             throw new \Exception('Session expired. Refresh browser.');
         }
 
+        return new Client(self::getConnectionUri());
+
+    }
+
+    /**
+     * Builds the MongoDB connection URI from session data.
+     * Used by the MongoDB client and by MongoDB Database Tools.
+     *
+     * @return string
+     */
+    public static function getConnectionUri() : string {
+
         if ( isset($_SESSION['mpg']['mongodb_uri']) ) {
 
-            $clientUri = $_SESSION['mpg']['mongodb_uri'];
-
-        } else {
-            
-            $clientUri = 'mongodb://';
-
-            if ( isset($_SESSION['mpg']['mongodb_user'])
-                && isset($_SESSION['mpg']['mongodb_password'])
-            ) {
-                $clientUri .= rawurlencode($_SESSION['mpg']['mongodb_user']) . ':';
-                $clientUri .= rawurlencode($_SESSION['mpg']['mongodb_password']) . '@';
-            }
-    
-            $clientUri .= $_SESSION['mpg']['mongodb_host'];
-    
-            if ( isset($_SESSION['mpg']['mongodb_port']) ) {
-                $clientUri .= ':' . $_SESSION['mpg']['mongodb_port'];
-            }
-            // When it's not defined: port defaults to 27017.
-    
-            if ( isset($_SESSION['mpg']['mongodb_database']) ) {
-                $clientUri .= '/' . $_SESSION['mpg']['mongodb_database'];
-            }
+            return $_SESSION['mpg']['mongodb_uri'];
 
         }
 
-        return new Client($clientUri);
+        $clientUri = 'mongodb://';
+
+        if ( isset($_SESSION['mpg']['mongodb_user'])
+            && isset($_SESSION['mpg']['mongodb_password'])
+        ) {
+            $clientUri .= rawurlencode($_SESSION['mpg']['mongodb_user']) . ':';
+            $clientUri .= rawurlencode($_SESSION['mpg']['mongodb_password']) . '@';
+        }
+
+        $clientUri .= $_SESSION['mpg']['mongodb_host'];
+
+        if ( isset($_SESSION['mpg']['mongodb_port']) ) {
+            $clientUri .= ':' . $_SESSION['mpg']['mongodb_port'];
+        }
+        // When it's not defined: port defaults to 27017.
+
+        if ( isset($_SESSION['mpg']['mongodb_database']) ) {
+            $clientUri .= '/' . $_SESSION['mpg']['mongodb_database'];
+        }
+
+        return $clientUri;
 
     }
 
