@@ -11,7 +11,7 @@ RUN echo "; PHP settings added by MongoDB PHP GUI (MPG)" > /usr/local/etc/php/co
   && curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer \
   && apk del .build-deps \
   && composer install \
-  && apk add --no-cache openjdk8-jre
+  && apk add --no-cache openjdk8-jre mongodb-tools
 
 EXPOSE 5000
 CMD ["php", "-S", "0.0.0.0:5000"]

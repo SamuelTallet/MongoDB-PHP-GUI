@@ -16,6 +16,7 @@
     --mpg-secondary-color-darker: hsl(45, 100%, 45%);
     --mpg-secondary-color: hsl(45, 100%, 51%);
     --mpg-text-color: white;
+    --mpg-warning-color: hsl(35, 90%, 30%);
     
 }
 
@@ -195,6 +196,18 @@ body {
 code {
 
     font-size: 100%;
+
+}
+
+#mpg-import-preview code {
+
+    color: inherit;
+
+}
+
+#mpg-export-collections-hint {
+
+    color: #d0d0d0;
 
 }
 
@@ -440,6 +453,12 @@ li.CodeMirror-hint-active {
 .alert-success {
 
     background-color: var(--mpg-brand-color-darker);
+
+}
+
+.alert-warning {
+
+    background-color: var(--mpg-warning-color);
 
 }
 
